@@ -1,0 +1,12 @@
+﻿--- ADK McpToolset import ---
+OK: from google.adk.tools.mcp_tool import McpToolset
+OK: from google.adk.tools import McpToolset
+
+--- ADK StdioConnectionParams ---
+OK: from google.adk.tools.mcp_tool.mcp_session_manager import StdioConnectionParams
+
+--- mcp StdioServerParameters ---
+OK: from mcp import StdioServerParameters
+OK: from mcp.client.stdio import StdioServerParameters
+mcp __file__: C:\Users\dell\AppData\Local\Programs\Python\Python313\Lib\site-packages\mcp\__init__.py
+mcp dir: ['CallToolRequest', 'ClientCapabilities', 'ClientNotification', 'ClientRequest', 'ClientResult', 'ClientSession', 'ClientSessionGroup', 'CompleteRequest', 'CreateMessageRequest', 'CreateMessageResult', 'CreateMessageResultWithTools', 'ErrorData', 'GetPromptRequest', 'GetPromptResult', 'Implementation', 'IncludeContext', 'InitializeRequest', 'InitializeResult', 'InitializedNotification', 'JSONRPCError', 'JSONRPCRequest', 'JSONRPCResponse', 'ListPromptsRequest', 'ListPromptsResult', 'ListResourcesRequest', 'ListResourcesResult', 'ListToolsResult', 'LoggingLevel', 'LoggingMessageNotification', 'McpError', 'Notification', 'PingRequest', 'ProgressNotification', 'PromptsCapability', 'ReadResourceRequest', 'ReadResourceResult', 'Resource', 'ResourceUpdatedNotification', 'ResourcesCapability', 'RootsCapability', 'SamplingCapability', 'SamplingContent', 'SamplingContextCapability', 'SamplingMessage', 'SamplingMessageContentBlock', 'SamplingRole', 'SamplingToolsCapability', 'ServerCapabilities', 'ServerNotification', 'ServerRequest', 'ServerResult', 'ServerSession', 'SetLevelRequest', 'StdioServerParameters', 'StopReason', 'SubscribeRequest', 'Tool', 'ToolChoice', 'ToolResultContent', 'ToolUseContent', 'ToolsCapability', 'UnsubscribeRequest', 'UrlElicitationRequiredError', 'client', 'os', 'server', 'shared', 'stdio_client', 'stdio_server', 'types']

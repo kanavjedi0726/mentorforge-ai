@@ -1,0 +1,556 @@
+﻿python : C:\Users\dell\AppData\Lo
+cal\Programs\Python\Python313\Lib
+\site-packages\google\adk\feature
+s\_feature_decorator.py:72: 
+UserWarning: [EXPERIMENTAL] 
+feature 
+FeatureName.PLUGGABLE_AUTH is 
+enabled.
+At line:1 char:1
++ python test_pipeline.py > 
+out_pipe2.txt 2>&1
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~
+    + CategoryInfo          : No 
+   tSpecified: (C:\Users\dell\A  
+  ...UTH is enabled.:String) [   
+ ], RemoteException
+    + FullyQualifiedErrorId : Na 
+   tiveCommandError
+ 
+  check_feature_enabled()
+Node execution failed with 
+exception
+Traceback (most recent call 
+last):
+  File "C:\Users\dell\AppData\Loc
+al\Programs\Python\Python313\Lib\
+site-packages\google\adk\workflow
+\_node_runner.py", line 135, in 
+run
+    await 
+self._execute_node(ctx, 
+node_input)
+  File "C:\Users\dell\AppData\Loc
+al\Programs\Python\Python313\Lib\
+site-packages\google\adk\workflow
+\_node_runner.py", line 255, in 
+_execute_node
+    await 
+self._run_node_loop(ctx, 
+node_input)
+  File "C:\Users\dell\AppData\Loc
+al\Programs\Python\Python313\Lib\
+site-packages\google\adk\workflow
+\_node_runner.py", line 269, in 
+_run_node_loop
+    async for event in agen:
+      self._track_event_in_contex
+t(event, ctx)
+      await 
+self._enqueue_event(event, ctx)
+  File "C:\Users\dell\AppData\Loc
+al\Programs\Python\Python313\Lib\
+site-packages\google\adk\workflow
+\_base_node.py", line 217, in run
+    async for item in agen:
+    ...<12 lines>...
+        yield 
+Event(output=validated)
+  File "C:\Users\dell\AppData\Loc
+al\Programs\Python\Python313\Lib\
+site-packages\google\adk\agents\l
+lm_agent.py", line 559, in 
+_run_impl
+    async for event in agen:
+    ...<4 lines>...
+      yield event
+  File "C:\Users\dell\AppData\Loc
+al\Programs\Python\Python313\Lib\
+site-packages\google\adk\workflow
+\_llm_agent_wrapper.py", line 
+383, in run_llm_agent_as_node
+    async for event in run_iter:
+    ...<22 lines>...
+          break
+  File "C:\Users\dell\AppData\Loc
+al\Programs\Python\Python313\Lib\
+site-packages\google\adk\agents\b
+ase_agent.py", line 305, in 
+run_async
+    async for event in agen:
+      yield event
+  File "C:\Users\dell\AppData\Loc
+al\Programs\Python\Python313\Lib\
+site-packages\google\adk\agents\l
+lm_agent.py", line 515, in 
+_run_async_impl
+    async for event in agen:
+    ...<5 lines>...
+        should_pause = True
+  File "C:\Users\dell\AppData\Loc
+al\Programs\Python\Python313\Lib\
+site-packages\google\adk\flows\ll
+m_flows\base_llm_flow.py", line 
+889, in run_async
+    async for event in agen:
+      last_event = event
+      yield event
+  File "C:\Users\dell\AppData\Loc
+al\Programs\Python\Python313\Lib\
+site-packages\google\adk\flows\ll
+m_flows\base_llm_flow.py", line 
+908, in _run_one_step_async
+    async for event in agen:
+      yield event
+  File "C:\Users\dell\AppData\Loc
+al\Programs\Python\Python313\Lib\
+site-packages\google\adk\flows\ll
+m_flows\base_llm_flow.py", line 
+999, in _preprocess_async
+    async for event in agen:
+      yield event
+  File "C:\Users\dell\AppData\Loc
+al\Programs\Python\Python313\Lib\
+site-packages\google\adk\flows\ll
+m_flows\instructions.py", line 
+129, in run_async
+    await _build_instructions(inv
+ocation_context, llm_request)
+  File "C:\Users\dell\AppData\Loc
+al\Programs\Python\Python313\Lib\
+site-packages\google\adk\flows\ll
+m_flows\instructions.py", line 
+110, in _build_instructions
+    si = await _process_agent_ins
+truction(agent, 
+invocation_context)
+         ^^^^^^^^^^^^^^^^^^^^^^^^
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+^^
+  File "C:\Users\dell\AppData\Loc
+al\Programs\Python\Python313\Lib\
+site-packages\google\adk\flows\ll
+m_flows\instructions.py", line 
+56, in _process_agent_instruction
+    si = await instructions_utils
+.inject_session_state(
+         ^^^^^^^^^^^^^^^^^^^^^^^^
+^^^^^^^^^^^^^^^^^^^^^^
+        raw_si, ReadonlyContext(i
+nvocation_context)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^
+^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "C:\Users\dell\AppData\Loc
+al\Programs\Python\Python313\Lib\
+site-packages\google\adk\utils\in
+structions_utils.py", line 124, 
+in inject_session_state
+    return await 
+_async_sub(r'{+[^{}]*}+', 
+_replace_match, template)
+           ^^^^^^^^^^^^^^^^^^^^^^
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+^^
+  File "C:\Users\dell\AppData\Loc
+al\Programs\Python\Python313\Lib\
+site-packages\google\adk\utils\in
+structions_utils.py", line 75, 
+in _async_sub
+    replacement = await 
+repl_async_fn(match)
+                  
+^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\dell\AppData\Loc
+al\Programs\Python\Python313\Lib\
+site-packages\google\adk\utils\in
+structions_utils.py", line 122, 
+in _replace_match
+    raise KeyError(f'Context 
+variable not found: 
+`{var_name}`.')
+KeyError: 'Context variable not 
+found: `student_skills`.'
+Root node coordinator_agent 
+failed.
+Traceback (most recent call 
+last):
+  File "C:\Users\dell\AppData\Loc
+al\Programs\Python\Python313\Lib\
+site-packages\google\adk\runners.
+py", line 815, in 
+_cleanup_root_task
+    await task
+  File "C:\Users\dell\AppData\Loc
+al\Programs\Python\Python313\Lib\
+site-packages\google\adk\runners.
+py", line 560, in 
+_drive_root_node
+    raise ctx.error
+  File "C:\Users\dell\AppData\Loc
+al\Programs\Python\Python313\Lib\
+site-packages\google\adk\workflow
+\_node_runner.py", line 135, in 
+run
+    await 
+self._execute_node(ctx, 
+node_input)
+  File "C:\Users\dell\AppData\Loc
+al\Programs\Python\Python313\Lib\
+site-packages\google\adk\workflow
+\_node_runner.py", line 255, in 
+_execute_node
+    await 
+self._run_node_loop(ctx, 
+node_input)
+  File "C:\Users\dell\AppData\Loc
+al\Programs\Python\Python313\Lib\
+site-packages\google\adk\workflow
+\_node_runner.py", line 269, in 
+_run_node_loop
+    async for event in agen:
+      self._track_event_in_contex
+t(event, ctx)
+      await 
+self._enqueue_event(event, ctx)
+  File "C:\Users\dell\AppData\Loc
+al\Programs\Python\Python313\Lib\
+site-packages\google\adk\workflow
+\_base_node.py", line 217, in run
+    async for item in agen:
+    ...<12 lines>...
+        yield 
+Event(output=validated)
+  File "C:\Users\dell\AppData\Loc
+al\Programs\Python\Python313\Lib\
+site-packages\google\adk\agents\l
+lm_agent.py", line 559, in 
+_run_impl
+    async for event in agen:
+    ...<4 lines>...
+      yield event
+  File "C:\Users\dell\AppData\Loc
+al\Programs\Python\Python313\Lib\
+site-packages\google\adk\workflow
+\_llm_agent_wrapper.py", line 
+383, in run_llm_agent_as_node
+    async for event in run_iter:
+    ...<22 lines>...
+          break
+  File "C:\Users\dell\AppData\Loc
+al\Programs\Python\Python313\Lib\
+site-packages\google\adk\agents\b
+ase_agent.py", line 305, in 
+run_async
+    async for event in agen:
+      yield event
+  File "C:\Users\dell\AppData\Loc
+al\Programs\Python\Python313\Lib\
+site-packages\google\adk\agents\l
+lm_agent.py", line 515, in 
+_run_async_impl
+    async for event in agen:
+    ...<5 lines>...
+        should_pause = True
+  File "C:\Users\dell\AppData\Loc
+al\Programs\Python\Python313\Lib\
+site-packages\google\adk\flows\ll
+m_flows\base_llm_flow.py", line 
+889, in run_async
+    async for event in agen:
+      last_event = event
+      yield event
+  File "C:\Users\dell\AppData\Loc
+al\Programs\Python\Python313\Lib\
+site-packages\google\adk\flows\ll
+m_flows\base_llm_flow.py", line 
+908, in _run_one_step_async
+    async for event in agen:
+      yield event
+  File "C:\Users\dell\AppData\Loc
+al\Programs\Python\Python313\Lib\
+site-packages\google\adk\flows\ll
+m_flows\base_llm_flow.py", line 
+999, in _preprocess_async
+    async for event in agen:
+      yield event
+  File "C:\Users\dell\AppData\Loc
+al\Programs\Python\Python313\Lib\
+site-packages\google\adk\flows\ll
+m_flows\instructions.py", line 
+129, in run_async
+    await _build_instructions(inv
+ocation_context, llm_request)
+  File "C:\Users\dell\AppData\Loc
+al\Programs\Python\Python313\Lib\
+site-packages\google\adk\flows\ll
+m_flows\instructions.py", line 
+110, in _build_instructions
+    si = await _process_agent_ins
+truction(agent, 
+invocation_context)
+         ^^^^^^^^^^^^^^^^^^^^^^^^
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+^^
+  File "C:\Users\dell\AppData\Loc
+al\Programs\Python\Python313\Lib\
+site-packages\google\adk\flows\ll
+m_flows\instructions.py", line 
+56, in _process_agent_instruction
+    si = await instructions_utils
+.inject_session_state(
+         ^^^^^^^^^^^^^^^^^^^^^^^^
+^^^^^^^^^^^^^^^^^^^^^^
+        raw_si, ReadonlyContext(i
+nvocation_context)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^
+^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "C:\Users\dell\AppData\Loc
+al\Programs\Python\Python313\Lib\
+site-packages\google\adk\utils\in
+structions_utils.py", line 124, 
+in inject_session_state
+    return await 
+_async_sub(r'{+[^{}]*}+', 
+_replace_match, template)
+           ^^^^^^^^^^^^^^^^^^^^^^
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+^^
+  File "C:\Users\dell\AppData\Loc
+al\Programs\Python\Python313\Lib\
+site-packages\google\adk\utils\in
+structions_utils.py", line 75, 
+in _async_sub
+    replacement = await 
+repl_async_fn(match)
+                  
+^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\dell\AppData\Loc
+al\Programs\Python\Python313\Lib\
+site-packages\google\adk\utils\in
+structions_utils.py", line 122, 
+in _replace_match
+    raise KeyError(f'Context 
+variable not found: 
+`{var_name}`.')
+KeyError: 'Context variable not 
+found: `student_skills`.'
+Running pipeline...
+Traceback (most recent call 
+last):
+  File 
+"C:\Users\dell\Desktop\kaggle 
+capstone 
+project\test_pipeline.py", line 
+44, in <module>
+    asyncio.run(main())
+    ~~~~~~~~~~~^^^^^^^^
+  File "C:\Users\dell\AppData\Loc
+al\Programs\Python\Python313\Lib\
+asyncio\runners.py", line 195, 
+in run
+    return runner.run(main)
+           ~~~~~~~~~~^^^^^^
+  File "C:\Users\dell\AppData\Loc
+al\Programs\Python\Python313\Lib\
+asyncio\runners.py", line 118, 
+in run
+    return self._loop.run_until_c
+omplete(task)
+           ~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~^^^^^^
+  File "C:\Users\dell\AppData\Loc
+al\Programs\Python\Python313\Lib\
+asyncio\base_events.py", line 
+725, in run_until_complete
+    return future.result()
+           ~~~~~~~~~~~~~^^
+  File 
+"C:\Users\dell\Desktop\kaggle 
+capstone 
+project\test_pipeline.py", line 
+27, in main
+    async for event in 
+runner.run_async(
+    ...<10 lines>...
+                    
+final_response = part.text
+  File "C:\Users\dell\AppData\Loc
+al\Programs\Python\Python313\Lib\
+site-packages\google\adk\runners.
+py", line 1017, in run_async
+    async for event in agen:
+      yield event
+  File "C:\Users\dell\AppData\Loc
+al\Programs\Python\Python313\Lib\
+site-packages\google\adk\runners.
+py", line 574, in _run_node_async
+    await 
+self._cleanup_root_task(task, 
+self.agent.name)
+  File "C:\Users\dell\AppData\Loc
+al\Programs\Python\Python313\Lib\
+site-packages\google\adk\runners.
+py", line 815, in 
+_cleanup_root_task
+    await task
+  File "C:\Users\dell\AppData\Loc
+al\Programs\Python\Python313\Lib\
+site-packages\google\adk\runners.
+py", line 560, in 
+_drive_root_node
+    raise ctx.error
+  File "C:\Users\dell\AppData\Loc
+al\Programs\Python\Python313\Lib\
+site-packages\google\adk\workflow
+\_node_runner.py", line 135, in 
+run
+    await 
+self._execute_node(ctx, 
+node_input)
+  File "C:\Users\dell\AppData\Loc
+al\Programs\Python\Python313\Lib\
+site-packages\google\adk\workflow
+\_node_runner.py", line 255, in 
+_execute_node
+    await 
+self._run_node_loop(ctx, 
+node_input)
+  File "C:\Users\dell\AppData\Loc
+al\Programs\Python\Python313\Lib\
+site-packages\google\adk\workflow
+\_node_runner.py", line 269, in 
+_run_node_loop
+    async for event in agen:
+      self._track_event_in_contex
+t(event, ctx)
+      await 
+self._enqueue_event(event, ctx)
+  File "C:\Users\dell\AppData\Loc
+al\Programs\Python\Python313\Lib\
+site-packages\google\adk\workflow
+\_base_node.py", line 217, in run
+    async for item in agen:
+    ...<12 lines>...
+        yield 
+Event(output=validated)
+  File "C:\Users\dell\AppData\Loc
+al\Programs\Python\Python313\Lib\
+site-packages\google\adk\agents\l
+lm_agent.py", line 559, in 
+_run_impl
+    async for event in agen:
+    ...<4 lines>...
+      yield event
+  File "C:\Users\dell\AppData\Loc
+al\Programs\Python\Python313\Lib\
+site-packages\google\adk\workflow
+\_llm_agent_wrapper.py", line 
+383, in run_llm_agent_as_node
+    async for event in run_iter:
+    ...<22 lines>...
+          break
+  File "C:\Users\dell\AppData\Loc
+al\Programs\Python\Python313\Lib\
+site-packages\google\adk\agents\b
+ase_agent.py", line 305, in 
+run_async
+    async for event in agen:
+      yield event
+  File "C:\Users\dell\AppData\Loc
+al\Programs\Python\Python313\Lib\
+site-packages\google\adk\agents\l
+lm_agent.py", line 515, in 
+_run_async_impl
+    async for event in agen:
+    ...<5 lines>...
+        should_pause = True
+  File "C:\Users\dell\AppData\Loc
+al\Programs\Python\Python313\Lib\
+site-packages\google\adk\flows\ll
+m_flows\base_llm_flow.py", line 
+889, in run_async
+    async for event in agen:
+      last_event = event
+      yield event
+  File "C:\Users\dell\AppData\Loc
+al\Programs\Python\Python313\Lib\
+site-packages\google\adk\flows\ll
+m_flows\base_llm_flow.py", line 
+908, in _run_one_step_async
+    async for event in agen:
+      yield event
+  File "C:\Users\dell\AppData\Loc
+al\Programs\Python\Python313\Lib\
+site-packages\google\adk\flows\ll
+m_flows\base_llm_flow.py", line 
+999, in _preprocess_async
+    async for event in agen:
+      yield event
+  File "C:\Users\dell\AppData\Loc
+al\Programs\Python\Python313\Lib\
+site-packages\google\adk\flows\ll
+m_flows\instructions.py", line 
+129, in run_async
+    await _build_instructions(inv
+ocation_context, llm_request)
+  File "C:\Users\dell\AppData\Loc
+al\Programs\Python\Python313\Lib\
+site-packages\google\adk\flows\ll
+m_flows\instructions.py", line 
+110, in _build_instructions
+    si = await _process_agent_ins
+truction(agent, 
+invocation_context)
+         ^^^^^^^^^^^^^^^^^^^^^^^^
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+^^
+  File "C:\Users\dell\AppData\Loc
+al\Programs\Python\Python313\Lib\
+site-packages\google\adk\flows\ll
+m_flows\instructions.py", line 
+56, in _process_agent_instruction
+    si = await instructions_utils
+.inject_session_state(
+         ^^^^^^^^^^^^^^^^^^^^^^^^
+^^^^^^^^^^^^^^^^^^^^^^
+        raw_si, ReadonlyContext(i
+nvocation_context)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^
+^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "C:\Users\dell\AppData\Loc
+al\Programs\Python\Python313\Lib\
+site-packages\google\adk\utils\in
+structions_utils.py", line 124, 
+in inject_session_state
+    return await 
+_async_sub(r'{+[^{}]*}+', 
+_replace_match, template)
+           ^^^^^^^^^^^^^^^^^^^^^^
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+^^
+  File "C:\Users\dell\AppData\Loc
+al\Programs\Python\Python313\Lib\
+site-packages\google\adk\utils\in
+structions_utils.py", line 75, 
+in _async_sub
+    replacement = await 
+repl_async_fn(match)
+                  
+^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\dell\AppData\Loc
+al\Programs\Python\Python313\Lib\
+site-packages\google\adk\utils\in
+structions_utils.py", line 122, 
+in _replace_match
+    raise KeyError(f'Context 
+variable not found: 
+`{var_name}`.')
+KeyError: 'Context variable not 
+found: `student_skills`.'

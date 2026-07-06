@@ -1,0 +1,1014 @@
+﻿python : C:\Users\dell\AppData\Lo
+cal\Programs\Python\Python313\Lib
+\site-packages\google\adk\feature
+s\_feature_decorator.py:72: 
+UserWarning: [EXPERIMENTAL] 
+feature 
+FeatureName.PLUGGABLE_AUTH is 
+enabled.
+At line:1 char:1
++ python test_pipeline.py > 
+out_pipe3.txt 2>&1
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~
+    + CategoryInfo          : No 
+   tSpecified: (C:\Users\dell\A  
+  ...UTH is enabled.:String) [   
+ ], RemoteException
+    + FullyQualifiedErrorId : Na 
+   tiveCommandError
+ 
+  check_feature_enabled()
+C:\Users\dell\AppData\Local\Progr
+ams\Python\Python313\Lib\site-pac
+kages\google\adk\tools\function_t
+ool.py:95: UserWarning: 
+[EXPERIMENTAL] feature FeatureNam
+e.JSON_SCHEMA_FOR_FUNC_DECL is 
+enabled.
+  build_function_declaration(
+Node execution failed with 
+exception
+Traceback (most recent call 
+last):
+  File "C:\Users\dell\AppData\Loc
+al\Programs\Python\Python313\Lib\
+site-packages\google\adk\workflow
+\_node_runner.py", line 135, in 
+run
+    await 
+self._execute_node(ctx, 
+node_input)
+  File "C:\Users\dell\AppData\Loc
+al\Programs\Python\Python313\Lib\
+site-packages\google\adk\workflow
+\_node_runner.py", line 255, in 
+_execute_node
+    await 
+self._run_node_loop(ctx, 
+node_input)
+  File "C:\Users\dell\AppData\Loc
+al\Programs\Python\Python313\Lib\
+site-packages\google\adk\workflow
+\_node_runner.py", line 269, in 
+_run_node_loop
+    async for event in agen:
+      self._track_event_in_contex
+t(event, ctx)
+      await 
+self._enqueue_event(event, ctx)
+  File "C:\Users\dell\AppData\Loc
+al\Programs\Python\Python313\Lib\
+site-packages\google\adk\workflow
+\_base_node.py", line 217, in run
+    async for item in agen:
+    ...<12 lines>...
+        yield 
+Event(output=validated)
+  File "C:\Users\dell\AppData\Loc
+al\Programs\Python\Python313\Lib\
+site-packages\google\adk\agents\l
+lm_agent.py", line 559, in 
+_run_impl
+    async for event in agen:
+    ...<4 lines>...
+      yield event
+  File "C:\Users\dell\AppData\Loc
+al\Programs\Python\Python313\Lib\
+site-packages\google\adk\workflow
+\_llm_agent_wrapper.py", line 
+383, in run_llm_agent_as_node
+    async for event in run_iter:
+    ...<22 lines>...
+          break
+  File "C:\Users\dell\AppData\Loc
+al\Programs\Python\Python313\Lib\
+site-packages\google\adk\agents\b
+ase_agent.py", line 305, in 
+run_async
+    async for event in agen:
+      yield event
+  File "C:\Users\dell\AppData\Loc
+al\Programs\Python\Python313\Lib\
+site-packages\google\adk\agents\l
+lm_agent.py", line 515, in 
+_run_async_impl
+    async for event in agen:
+    ...<5 lines>...
+        should_pause = True
+  File "C:\Users\dell\AppData\Loc
+al\Programs\Python\Python313\Lib\
+site-packages\google\adk\flows\ll
+m_flows\base_llm_flow.py", line 
+889, in run_async
+    async for event in agen:
+      last_event = event
+      yield event
+  File "C:\Users\dell\AppData\Loc
+al\Programs\Python\Python313\Lib\
+site-packages\google\adk\flows\ll
+m_flows\base_llm_flow.py", line 
+968, in _run_one_step_async
+    async for llm_response in 
+agen:
+    ...<13 lines>...
+          yield event
+  File "C:\Users\dell\AppData\Loc
+al\Programs\Python\Python313\Lib\
+site-packages\google\adk\flows\ll
+m_flows\base_llm_flow.py", line 
+1362, in _call_llm_async
+    async for event in agen:
+      yield event
+  File "C:\Users\dell\AppData\Loc
+al\Programs\Python\Python313\Lib\
+site-packages\google\adk\flows\ll
+m_flows\base_llm_flow.py", line 
+1340, in _call_llm_with_tracing
+    async for llm_response in 
+agen:
+    ...<18 lines>...
+      yield llm_response
+  File "C:\Users\dell\AppData\Loc
+al\Programs\Python\Python313\Lib\
+site-packages\google\adk\flows\ll
+m_flows\base_llm_flow.py", line 
+1423, in _run_and_handle_error
+    async for response in agen:
+      yield response
+  File "C:\Users\dell\AppData\Loc
+al\Programs\Python\Python313\Lib\
+site-packages\google\adk\flows\ll
+m_flows\base_llm_flow.py", line 
+408, in _run_and_handle_error
+    raise model_error
+  File "C:\Users\dell\AppData\Loc
+al\Programs\Python\Python313\Lib\
+site-packages\google\adk\flows\ll
+m_flows\base_llm_flow.py", line 
+385, in _run_and_handle_error
+    async for llm_response in 
+agen:
+      tel_ctx.record_llm_response
+(invocation_context, 
+llm_response)
+      yield llm_response
+  File "C:\Users\dell\AppData\Loc
+al\Programs\Python\Python313\Lib\
+site-packages\google\adk\models\g
+oogle_llm.py", line 296, in 
+generate_content_async
+    raise ce
+  File "C:\Users\dell\AppData\Loc
+al\Programs\Python\Python313\Lib\
+site-packages\google\adk\models\g
+oogle_llm.py", line 274, in 
+generate_content_async
+    response = await self.api_cli
+ent.aio.models.generate_content(
+               ^^^^^^^^^^^^^^^^^^
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<3 lines>...
+    )
+    ^
+  File "C:\Users\dell\AppData\Loc
+al\Programs\Python\Python313\Lib\
+site-packages\google\genai\models
+.py", line 8679, in 
+generate_content
+    return await 
+self._generate_content(
+           
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        model=model, 
+contents=contents, 
+config=final_parsed_config
+        ^^^^^^^^^^^^^^^^^^^^^^^^^
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "C:\Users\dell\AppData\Loc
+al\Programs\Python\Python313\Lib\
+site-packages\google\genai\models
+.py", line 7153, in 
+_generate_content
+    response = await 
+self._api_client.async_request(
+               ^^^^^^^^^^^^^^^^^^
+^^^^^^^^^^^^^^^^^^^
+        'post', path, 
+request_dict, http_options
+        ^^^^^^^^^^^^^^^^^^^^^^^^^
+^^^^^^^^^^^^^^^
+    )
+    ^
+  File "C:\Users\dell\AppData\Loc
+al\Programs\Python\Python313\Lib\
+site-packages\google\genai\_api_c
+lient.py", line 1664, in 
+async_request
+    result = await 
+self._async_request(
+             
+^^^^^^^^^^^^^^^^^^^^^^^^^^
+        
+http_request=http_request, 
+http_options=http_options, 
+stream=False
+        ^^^^^^^^^^^^^^^^^^^^^^^^^
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+^^^^^^^^
+    )
+    ^
+  File "C:\Users\dell\AppData\Loc
+al\Programs\Python\Python313\Lib\
+site-packages\google\genai\_api_c
+lient.py", line 1597, in 
+_async_request
+    return await 
+self._async_retry(  # type: 
+ignore[no-any-return]
+           ^^^^^^^^^^^^^^^^^^^^^^
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        
+self._async_request_once, 
+http_request, stream
+        ^^^^^^^^^^^^^^^^^^^^^^^^^
+^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "C:\Users\dell\AppData\Loc
+al\Programs\Python\Python313\Lib\
+site-packages\tenacity\asyncio\__
+init__.py", line 112, in __call__
+    do = await self.iter(retry_st
+ate=retry_state)
+         ^^^^^^^^^^^^^^^^^^^^^^^^
+^^^^^^^^^^^^^^^^
+  File "C:\Users\dell\AppData\Loc
+al\Programs\Python\Python313\Lib\
+site-packages\tenacity\asyncio\__
+init__.py", line 157, in iter
+    result = await 
+action(retry_state)
+             
+^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\dell\AppData\Loc
+al\Programs\Python\Python313\Lib\
+site-packages\tenacity\_utils.py"
+, line 111, in inner
+    return call(*args, **kwargs)
+  File "C:\Users\dell\AppData\Loc
+al\Programs\Python\Python313\Lib\
+site-packages\tenacity\__init__.p
+y", line 413, in exc_check
+    raise retry_exc.reraise()
+          ~~~~~~~~~~~~~~~~~^^
+  File "C:\Users\dell\AppData\Loc
+al\Programs\Python\Python313\Lib\
+site-packages\tenacity\__init__.p
+y", line 184, in reraise
+    raise 
+self.last_attempt.result()
+          
+~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "C:\Users\dell\AppData\Loc
+al\Programs\Python\Python313\Lib\
+concurrent\futures\_base.py", 
+line 449, in result
+    return self.__get_result()
+           ~~~~~~~~~~~~~~~~~^^
+  File "C:\Users\dell\AppData\Loc
+al\Programs\Python\Python313\Lib\
+concurrent\futures\_base.py", 
+line 401, in __get_result
+    raise self._exception
+  File "C:\Users\dell\AppData\Loc
+al\Programs\Python\Python313\Lib\
+site-packages\tenacity\asyncio\__
+init__.py", line 116, in __call__
+    result = await fn(*args, 
+**kwargs)
+             
+^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\dell\AppData\Loc
+al\Programs\Python\Python313\Lib\
+site-packages\google\genai\_api_c
+lient.py", line 1577, in 
+_async_request_once
+    await errors.APIError.raise_f
+or_async_response(client_response
+)
+  File "C:\Users\dell\AppData\Loc
+al\Programs\Python\Python313\Lib\
+site-packages\google\genai\errors
+.py", line 247, in 
+raise_for_async_response
+    await cls.raise_error_async(s
+tatus_code, response_json, 
+response)
+  File "C:\Users\dell\AppData\Loc
+al\Programs\Python\Python313\Lib\
+site-packages\google\genai\errors
+.py", line 269, in 
+raise_error_async
+    raise 
+ClientError(status_code, 
+response_json, response)
+google.genai.errors.ClientError: 
+400 INVALID_ARGUMENT. {'error': 
+{'code': 400, 'message': 'API 
+key not valid. Please pass a 
+valid API key.', 'status': 
+'INVALID_ARGUMENT', 'details': 
+[{'@type': 'type.googleapis.com/g
+oogle.rpc.ErrorInfo', 'reason': 
+'API_KEY_INVALID', 'domain': 
+'googleapis.com', 'metadata': 
+{'service': 'generativelanguage.g
+oogleapis.com'}}, {'@type': 'type
+.googleapis.com/google.rpc.Locali
+zedMessage', 'locale': 'en-US', 
+'message': 'API key not valid. 
+Please pass a valid API key.'}]}}
+Root node coordinator_agent 
+failed.
+Traceback (most recent call 
+last):
+  File "C:\Users\dell\AppData\Loc
+al\Programs\Python\Python313\Lib\
+site-packages\google\adk\runners.
+py", line 815, in 
+_cleanup_root_task
+    await task
+  File "C:\Users\dell\AppData\Loc
+al\Programs\Python\Python313\Lib\
+site-packages\google\adk\runners.
+py", line 560, in 
+_drive_root_node
+    raise ctx.error
+  File "C:\Users\dell\AppData\Loc
+al\Programs\Python\Python313\Lib\
+site-packages\google\adk\workflow
+\_node_runner.py", line 135, in 
+run
+    await 
+self._execute_node(ctx, 
+node_input)
+  File "C:\Users\dell\AppData\Loc
+al\Programs\Python\Python313\Lib\
+site-packages\google\adk\workflow
+\_node_runner.py", line 255, in 
+_execute_node
+    await 
+self._run_node_loop(ctx, 
+node_input)
+  File "C:\Users\dell\AppData\Loc
+al\Programs\Python\Python313\Lib\
+site-packages\google\adk\workflow
+\_node_runner.py", line 269, in 
+_run_node_loop
+    async for event in agen:
+      self._track_event_in_contex
+t(event, ctx)
+      await 
+self._enqueue_event(event, ctx)
+  File "C:\Users\dell\AppData\Loc
+al\Programs\Python\Python313\Lib\
+site-packages\google\adk\workflow
+\_base_node.py", line 217, in run
+    async for item in agen:
+    ...<12 lines>...
+        yield 
+Event(output=validated)
+  File "C:\Users\dell\AppData\Loc
+al\Programs\Python\Python313\Lib\
+site-packages\google\adk\agents\l
+lm_agent.py", line 559, in 
+_run_impl
+    async for event in agen:
+    ...<4 lines>...
+      yield event
+  File "C:\Users\dell\AppData\Loc
+al\Programs\Python\Python313\Lib\
+site-packages\google\adk\workflow
+\_llm_agent_wrapper.py", line 
+383, in run_llm_agent_as_node
+    async for event in run_iter:
+    ...<22 lines>...
+          break
+  File "C:\Users\dell\AppData\Loc
+al\Programs\Python\Python313\Lib\
+site-packages\google\adk\agents\b
+ase_agent.py", line 305, in 
+run_async
+    async for event in agen:
+      yield event
+  File "C:\Users\dell\AppData\Loc
+al\Programs\Python\Python313\Lib\
+site-packages\google\adk\agents\l
+lm_agent.py", line 515, in 
+_run_async_impl
+    async for event in agen:
+    ...<5 lines>...
+        should_pause = True
+  File "C:\Users\dell\AppData\Loc
+al\Programs\Python\Python313\Lib\
+site-packages\google\adk\flows\ll
+m_flows\base_llm_flow.py", line 
+889, in run_async
+    async for event in agen:
+      last_event = event
+      yield event
+  File "C:\Users\dell\AppData\Loc
+al\Programs\Python\Python313\Lib\
+site-packages\google\adk\flows\ll
+m_flows\base_llm_flow.py", line 
+968, in _run_one_step_async
+    async for llm_response in 
+agen:
+    ...<13 lines>...
+          yield event
+  File "C:\Users\dell\AppData\Loc
+al\Programs\Python\Python313\Lib\
+site-packages\google\adk\flows\ll
+m_flows\base_llm_flow.py", line 
+1362, in _call_llm_async
+    async for event in agen:
+      yield event
+  File "C:\Users\dell\AppData\Loc
+al\Programs\Python\Python313\Lib\
+site-packages\google\adk\flows\ll
+m_flows\base_llm_flow.py", line 
+1340, in _call_llm_with_tracing
+    async for llm_response in 
+agen:
+    ...<18 lines>...
+      yield llm_response
+  File "C:\Users\dell\AppData\Loc
+al\Programs\Python\Python313\Lib\
+site-packages\google\adk\flows\ll
+m_flows\base_llm_flow.py", line 
+1423, in _run_and_handle_error
+    async for response in agen:
+      yield response
+  File "C:\Users\dell\AppData\Loc
+al\Programs\Python\Python313\Lib\
+site-packages\google\adk\flows\ll
+m_flows\base_llm_flow.py", line 
+408, in _run_and_handle_error
+    raise model_error
+  File "C:\Users\dell\AppData\Loc
+al\Programs\Python\Python313\Lib\
+site-packages\google\adk\flows\ll
+m_flows\base_llm_flow.py", line 
+385, in _run_and_handle_error
+    async for llm_response in 
+agen:
+      tel_ctx.record_llm_response
+(invocation_context, 
+llm_response)
+      yield llm_response
+  File "C:\Users\dell\AppData\Loc
+al\Programs\Python\Python313\Lib\
+site-packages\google\adk\models\g
+oogle_llm.py", line 296, in 
+generate_content_async
+    raise ce
+  File "C:\Users\dell\AppData\Loc
+al\Programs\Python\Python313\Lib\
+site-packages\google\adk\models\g
+oogle_llm.py", line 274, in 
+generate_content_async
+    response = await self.api_cli
+ent.aio.models.generate_content(
+               ^^^^^^^^^^^^^^^^^^
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<3 lines>...
+    )
+    ^
+  File "C:\Users\dell\AppData\Loc
+al\Programs\Python\Python313\Lib\
+site-packages\google\genai\models
+.py", line 8679, in 
+generate_content
+    return await 
+self._generate_content(
+           
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        model=model, 
+contents=contents, 
+config=final_parsed_config
+        ^^^^^^^^^^^^^^^^^^^^^^^^^
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "C:\Users\dell\AppData\Loc
+al\Programs\Python\Python313\Lib\
+site-packages\google\genai\models
+.py", line 7153, in 
+_generate_content
+    response = await 
+self._api_client.async_request(
+               ^^^^^^^^^^^^^^^^^^
+^^^^^^^^^^^^^^^^^^^
+        'post', path, 
+request_dict, http_options
+        ^^^^^^^^^^^^^^^^^^^^^^^^^
+^^^^^^^^^^^^^^^
+    )
+    ^
+  File "C:\Users\dell\AppData\Loc
+al\Programs\Python\Python313\Lib\
+site-packages\google\genai\_api_c
+lient.py", line 1664, in 
+async_request
+    result = await 
+self._async_request(
+             
+^^^^^^^^^^^^^^^^^^^^^^^^^^
+        
+http_request=http_request, 
+http_options=http_options, 
+stream=False
+        ^^^^^^^^^^^^^^^^^^^^^^^^^
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+^^^^^^^^
+    )
+    ^
+  File "C:\Users\dell\AppData\Loc
+al\Programs\Python\Python313\Lib\
+site-packages\google\genai\_api_c
+lient.py", line 1597, in 
+_async_request
+    return await 
+self._async_retry(  # type: 
+ignore[no-any-return]
+           ^^^^^^^^^^^^^^^^^^^^^^
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        
+self._async_request_once, 
+http_request, stream
+        ^^^^^^^^^^^^^^^^^^^^^^^^^
+^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "C:\Users\dell\AppData\Loc
+al\Programs\Python\Python313\Lib\
+site-packages\tenacity\asyncio\__
+init__.py", line 112, in __call__
+    do = await self.iter(retry_st
+ate=retry_state)
+         ^^^^^^^^^^^^^^^^^^^^^^^^
+^^^^^^^^^^^^^^^^
+  File "C:\Users\dell\AppData\Loc
+al\Programs\Python\Python313\Lib\
+site-packages\tenacity\asyncio\__
+init__.py", line 157, in iter
+    result = await 
+action(retry_state)
+             
+^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\dell\AppData\Loc
+al\Programs\Python\Python313\Lib\
+site-packages\tenacity\_utils.py"
+, line 111, in inner
+    return call(*args, **kwargs)
+  File "C:\Users\dell\AppData\Loc
+al\Programs\Python\Python313\Lib\
+site-packages\tenacity\__init__.p
+y", line 413, in exc_check
+    raise retry_exc.reraise()
+          ~~~~~~~~~~~~~~~~~^^
+  File "C:\Users\dell\AppData\Loc
+al\Programs\Python\Python313\Lib\
+site-packages\tenacity\__init__.p
+y", line 184, in reraise
+    raise 
+self.last_attempt.result()
+          
+~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "C:\Users\dell\AppData\Loc
+al\Programs\Python\Python313\Lib\
+concurrent\futures\_base.py", 
+line 449, in result
+    return self.__get_result()
+           ~~~~~~~~~~~~~~~~~^^
+  File "C:\Users\dell\AppData\Loc
+al\Programs\Python\Python313\Lib\
+concurrent\futures\_base.py", 
+line 401, in __get_result
+    raise self._exception
+  File "C:\Users\dell\AppData\Loc
+al\Programs\Python\Python313\Lib\
+site-packages\tenacity\asyncio\__
+init__.py", line 116, in __call__
+    result = await fn(*args, 
+**kwargs)
+             
+^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\dell\AppData\Loc
+al\Programs\Python\Python313\Lib\
+site-packages\google\genai\_api_c
+lient.py", line 1577, in 
+_async_request_once
+    await errors.APIError.raise_f
+or_async_response(client_response
+)
+  File "C:\Users\dell\AppData\Loc
+al\Programs\Python\Python313\Lib\
+site-packages\google\genai\errors
+.py", line 247, in 
+raise_for_async_response
+    await cls.raise_error_async(s
+tatus_code, response_json, 
+response)
+  File "C:\Users\dell\AppData\Loc
+al\Programs\Python\Python313\Lib\
+site-packages\google\genai\errors
+.py", line 269, in 
+raise_error_async
+    raise 
+ClientError(status_code, 
+response_json, response)
+google.genai.errors.ClientError: 
+400 INVALID_ARGUMENT. {'error': 
+{'code': 400, 'message': 'API 
+key not valid. Please pass a 
+valid API key.', 'status': 
+'INVALID_ARGUMENT', 'details': 
+[{'@type': 'type.googleapis.com/g
+oogle.rpc.ErrorInfo', 'reason': 
+'API_KEY_INVALID', 'domain': 
+'googleapis.com', 'metadata': 
+{'service': 'generativelanguage.g
+oogleapis.com'}}, {'@type': 'type
+.googleapis.com/google.rpc.Locali
+zedMessage', 'locale': 'en-US', 
+'message': 'API key not valid. 
+Please pass a valid API key.'}]}}
+Running pipeline...
+Traceback (most recent call 
+last):
+  File 
+"C:\Users\dell\Desktop\kaggle 
+capstone 
+project\test_pipeline.py", line 
+46, in <module>
+    asyncio.run(main())
+    ~~~~~~~~~~~^^^^^^^^
+  File "C:\Users\dell\AppData\Loc
+al\Programs\Python\Python313\Lib\
+asyncio\runners.py", line 195, 
+in run
+    return runner.run(main)
+           ~~~~~~~~~~^^^^^^
+  File "C:\Users\dell\AppData\Loc
+al\Programs\Python\Python313\Lib\
+asyncio\runners.py", line 118, 
+in run
+    return self._loop.run_until_c
+omplete(task)
+           ~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~^^^^^^
+  File "C:\Users\dell\AppData\Loc
+al\Programs\Python\Python313\Lib\
+asyncio\base_events.py", line 
+725, in run_until_complete
+    return future.result()
+           ~~~~~~~~~~~~~^^
+  File 
+"C:\Users\dell\Desktop\kaggle 
+capstone 
+project\test_pipeline.py", line 
+29, in main
+    async for event in 
+runner.run_async(
+    ...<10 lines>...
+                    
+final_response = part.text
+  File "C:\Users\dell\AppData\Loc
+al\Programs\Python\Python313\Lib\
+site-packages\google\adk\runners.
+py", line 1017, in run_async
+    async for event in agen:
+      yield event
+  File "C:\Users\dell\AppData\Loc
+al\Programs\Python\Python313\Lib\
+site-packages\google\adk\runners.
+py", line 574, in _run_node_async
+    await 
+self._cleanup_root_task(task, 
+self.agent.name)
+  File "C:\Users\dell\AppData\Loc
+al\Programs\Python\Python313\Lib\
+site-packages\google\adk\runners.
+py", line 815, in 
+_cleanup_root_task
+    await task
+  File "C:\Users\dell\AppData\Loc
+al\Programs\Python\Python313\Lib\
+site-packages\google\adk\runners.
+py", line 560, in 
+_drive_root_node
+    raise ctx.error
+  File "C:\Users\dell\AppData\Loc
+al\Programs\Python\Python313\Lib\
+site-packages\google\adk\workflow
+\_node_runner.py", line 135, in 
+run
+    await 
+self._execute_node(ctx, 
+node_input)
+  File "C:\Users\dell\AppData\Loc
+al\Programs\Python\Python313\Lib\
+site-packages\google\adk\workflow
+\_node_runner.py", line 255, in 
+_execute_node
+    await 
+self._run_node_loop(ctx, 
+node_input)
+  File "C:\Users\dell\AppData\Loc
+al\Programs\Python\Python313\Lib\
+site-packages\google\adk\workflow
+\_node_runner.py", line 269, in 
+_run_node_loop
+    async for event in agen:
+      self._track_event_in_contex
+t(event, ctx)
+      await 
+self._enqueue_event(event, ctx)
+  File "C:\Users\dell\AppData\Loc
+al\Programs\Python\Python313\Lib\
+site-packages\google\adk\workflow
+\_base_node.py", line 217, in run
+    async for item in agen:
+    ...<12 lines>...
+        yield 
+Event(output=validated)
+  File "C:\Users\dell\AppData\Loc
+al\Programs\Python\Python313\Lib\
+site-packages\google\adk\agents\l
+lm_agent.py", line 559, in 
+_run_impl
+    async for event in agen:
+    ...<4 lines>...
+      yield event
+  File "C:\Users\dell\AppData\Loc
+al\Programs\Python\Python313\Lib\
+site-packages\google\adk\workflow
+\_llm_agent_wrapper.py", line 
+383, in run_llm_agent_as_node
+    async for event in run_iter:
+    ...<22 lines>...
+          break
+  File "C:\Users\dell\AppData\Loc
+al\Programs\Python\Python313\Lib\
+site-packages\google\adk\agents\b
+ase_agent.py", line 305, in 
+run_async
+    async for event in agen:
+      yield event
+  File "C:\Users\dell\AppData\Loc
+al\Programs\Python\Python313\Lib\
+site-packages\google\adk\agents\l
+lm_agent.py", line 515, in 
+_run_async_impl
+    async for event in agen:
+    ...<5 lines>...
+        should_pause = True
+  File "C:\Users\dell\AppData\Loc
+al\Programs\Python\Python313\Lib\
+site-packages\google\adk\flows\ll
+m_flows\base_llm_flow.py", line 
+889, in run_async
+    async for event in agen:
+      last_event = event
+      yield event
+  File "C:\Users\dell\AppData\Loc
+al\Programs\Python\Python313\Lib\
+site-packages\google\adk\flows\ll
+m_flows\base_llm_flow.py", line 
+968, in _run_one_step_async
+    async for llm_response in 
+agen:
+    ...<13 lines>...
+          yield event
+  File "C:\Users\dell\AppData\Loc
+al\Programs\Python\Python313\Lib\
+site-packages\google\adk\flows\ll
+m_flows\base_llm_flow.py", line 
+1362, in _call_llm_async
+    async for event in agen:
+      yield event
+  File "C:\Users\dell\AppData\Loc
+al\Programs\Python\Python313\Lib\
+site-packages\google\adk\flows\ll
+m_flows\base_llm_flow.py", line 
+1340, in _call_llm_with_tracing
+    async for llm_response in 
+agen:
+    ...<18 lines>...
+      yield llm_response
+  File "C:\Users\dell\AppData\Loc
+al\Programs\Python\Python313\Lib\
+site-packages\google\adk\flows\ll
+m_flows\base_llm_flow.py", line 
+1423, in _run_and_handle_error
+    async for response in agen:
+      yield response
+  File "C:\Users\dell\AppData\Loc
+al\Programs\Python\Python313\Lib\
+site-packages\google\adk\flows\ll
+m_flows\base_llm_flow.py", line 
+408, in _run_and_handle_error
+    raise model_error
+  File "C:\Users\dell\AppData\Loc
+al\Programs\Python\Python313\Lib\
+site-packages\google\adk\flows\ll
+m_flows\base_llm_flow.py", line 
+385, in _run_and_handle_error
+    async for llm_response in 
+agen:
+      tel_ctx.record_llm_response
+(invocation_context, 
+llm_response)
+      yield llm_response
+  File "C:\Users\dell\AppData\Loc
+al\Programs\Python\Python313\Lib\
+site-packages\google\adk\models\g
+oogle_llm.py", line 296, in 
+generate_content_async
+    raise ce
+  File "C:\Users\dell\AppData\Loc
+al\Programs\Python\Python313\Lib\
+site-packages\google\adk\models\g
+oogle_llm.py", line 274, in 
+generate_content_async
+    response = await self.api_cli
+ent.aio.models.generate_content(
+               ^^^^^^^^^^^^^^^^^^
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<3 lines>...
+    )
+    ^
+  File "C:\Users\dell\AppData\Loc
+al\Programs\Python\Python313\Lib\
+site-packages\google\genai\models
+.py", line 8679, in 
+generate_content
+    return await 
+self._generate_content(
+           
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        model=model, 
+contents=contents, 
+config=final_parsed_config
+        ^^^^^^^^^^^^^^^^^^^^^^^^^
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "C:\Users\dell\AppData\Loc
+al\Programs\Python\Python313\Lib\
+site-packages\google\genai\models
+.py", line 7153, in 
+_generate_content
+    response = await 
+self._api_client.async_request(
+               ^^^^^^^^^^^^^^^^^^
+^^^^^^^^^^^^^^^^^^^
+        'post', path, 
+request_dict, http_options
+        ^^^^^^^^^^^^^^^^^^^^^^^^^
+^^^^^^^^^^^^^^^
+    )
+    ^
+  File "C:\Users\dell\AppData\Loc
+al\Programs\Python\Python313\Lib\
+site-packages\google\genai\_api_c
+lient.py", line 1664, in 
+async_request
+    result = await 
+self._async_request(
+             
+^^^^^^^^^^^^^^^^^^^^^^^^^^
+        
+http_request=http_request, 
+http_options=http_options, 
+stream=False
+        ^^^^^^^^^^^^^^^^^^^^^^^^^
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+^^^^^^^^
+    )
+    ^
+  File "C:\Users\dell\AppData\Loc
+al\Programs\Python\Python313\Lib\
+site-packages\google\genai\_api_c
+lient.py", line 1597, in 
+_async_request
+    return await 
+self._async_retry(  # type: 
+ignore[no-any-return]
+           ^^^^^^^^^^^^^^^^^^^^^^
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        
+self._async_request_once, 
+http_request, stream
+        ^^^^^^^^^^^^^^^^^^^^^^^^^
+^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "C:\Users\dell\AppData\Loc
+al\Programs\Python\Python313\Lib\
+site-packages\tenacity\asyncio\__
+init__.py", line 112, in __call__
+    do = await self.iter(retry_st
+ate=retry_state)
+         ^^^^^^^^^^^^^^^^^^^^^^^^
+^^^^^^^^^^^^^^^^
+  File "C:\Users\dell\AppData\Loc
+al\Programs\Python\Python313\Lib\
+site-packages\tenacity\asyncio\__
+init__.py", line 157, in iter
+    result = await 
+action(retry_state)
+             
+^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\dell\AppData\Loc
+al\Programs\Python\Python313\Lib\
+site-packages\tenacity\_utils.py"
+, line 111, in inner
+    return call(*args, **kwargs)
+  File "C:\Users\dell\AppData\Loc
+al\Programs\Python\Python313\Lib\
+site-packages\tenacity\__init__.p
+y", line 413, in exc_check
+    raise retry_exc.reraise()
+          ~~~~~~~~~~~~~~~~~^^
+  File "C:\Users\dell\AppData\Loc
+al\Programs\Python\Python313\Lib\
+site-packages\tenacity\__init__.p
+y", line 184, in reraise
+    raise 
+self.last_attempt.result()
+          
+~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "C:\Users\dell\AppData\Loc
+al\Programs\Python\Python313\Lib\
+concurrent\futures\_base.py", 
+line 449, in result
+    return self.__get_result()
+           ~~~~~~~~~~~~~~~~~^^
+  File "C:\Users\dell\AppData\Loc
+al\Programs\Python\Python313\Lib\
+concurrent\futures\_base.py", 
+line 401, in __get_result
+    raise self._exception
+  File "C:\Users\dell\AppData\Loc
+al\Programs\Python\Python313\Lib\
+site-packages\tenacity\asyncio\__
+init__.py", line 116, in __call__
+    result = await fn(*args, 
+**kwargs)
+             
+^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\dell\AppData\Loc
+al\Programs\Python\Python313\Lib\
+site-packages\google\genai\_api_c
+lient.py", line 1577, in 
+_async_request_once
+    await errors.APIError.raise_f
+or_async_response(client_response
+)
+  File "C:\Users\dell\AppData\Loc
+al\Programs\Python\Python313\Lib\
+site-packages\google\genai\errors
+.py", line 247, in 
+raise_for_async_response
+    await cls.raise_error_async(s
+tatus_code, response_json, 
+response)
+  File "C:\Users\dell\AppData\Loc
+al\Programs\Python\Python313\Lib\
+site-packages\google\genai\errors
+.py", line 269, in 
+raise_error_async
+    raise 
+ClientError(status_code, 
+response_json, response)
+google.genai.errors.ClientError: 
+400 INVALID_ARGUMENT. {'error': 
+{'code': 400, 'message': 'API 
+key not valid. Please pass a 
+valid API key.', 'status': 
+'INVALID_ARGUMENT', 'details': 
+[{'@type': 'type.googleapis.com/g
+oogle.rpc.ErrorInfo', 'reason': 
+'API_KEY_INVALID', 'domain': 
+'googleapis.com', 'metadata': 
+{'service': 'generativelanguage.g
+oogleapis.com'}}, {'@type': 'type
+.googleapis.com/google.rpc.Locali
+zedMessage', 'locale': 'en-US', 
+'message': 'API key not valid. 
+Please pass a valid API key.'}]}}
