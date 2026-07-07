@@ -1,183 +1,136 @@
-# MentorForge AI 🎓
+🎓 MentorForge AI
 
-> **Kaggle "AI Agents: Intensive Vibe Coding" Sprint Submission**  
-> An ADK-powered multi-agent career mentoring system built with Google Agent Development Kit, FastAPI, and Streamlit.
+A multi-agent AI career mentor for students — built with Google ADK, Gemini 2.5 Flash, and the GitHub MCP server.
 
----
+Built for the Kaggle "AI Agents: Intensive Vibe Coding" competition.
 
-## 🎯 Problem Statement
+Google ADK · Gemini 2.5 Flash · FastAPI · Streamlit · GitHub MCP
 
-Breaking into tech — or levelling up within it — is hard.  
-Students don't know which skills they're actually missing, what projects to build, or whether their GitHub portfolio looks credible to a hiring manager.  
-Generic tutorials don't answer these questions for *your* specific situation.
 
-**MentorForge AI** is a personal career mentor that analyses your profile through three specialist AI agents and returns a concrete, actionable plan in under 60 seconds.
+🧩 Problem
 
----
+Students learning tech skills face three recurring, hard-to-answer questions:
 
-## 🤖 Why Agents? (Not a Single Prompt)
 
-A single LLM prompt cannot do all three tasks well simultaneously:
+"What am I actually missing for the role I want?" — Generic online skill lists don't account for a student's real starting point.
+"What should I build next to close that gap?" — Tutorials teach syntax, not project judgment or sequencing.
+"Is my GitHub profile actually good enough to show recruiters?" — Students rarely get real feedback on their public portfolio.
 
-| Task | Why it needs its own agent |
-|------|---------------------------|
-| Skill Gap Analysis | Needs focused role-specific reasoning; a long combined prompt dilutes quality |
-| Project Ladder | Needs the skill gap output as *context* — sequential dependency |
-| GitHub Portfolio | Needs **live data** from the GitHub API via MCP — cannot be answered by pure LLM |
 
-The Coordinator Agent routes the request intelligently: for a "skill_gap only" request it skips the other two agents entirely, saving latency and cost.  This dynamic routing is the core value of the multi-agent architecture.
+Doing all three well requires different kinds of reasoning — targeted analysis, creative project design, and real external data lookup. That's naturally a multi-agent problem, not a single-prompt one.
 
----
+💡 Solution
 
-## 🏗️ Architecture
+MentorForge AI routes a student's request through a Coordinator Agent to three specialists, each scoped to one job:
 
-```
-User (Streamlit :8501)
-         │
-         │  POST /chat
-         ▼
-  FastAPI Backend (:8000)
-         │
-         │  ADK Runner
-         ▼
-  Coordinator Agent  ← gemini-2.5-flash
-         │
-  ┌──────┼───────────────┐
-  │      │               │
-  ▼      ▼               ▼
-Skill  Project        GitHub
-Gap    Mentor         Portfolio
-Agent  Agent          Agent
-(LLM)  (LLM)         (LLM + GitHub MCP)
-  │      │               │
-  └──────┴───────────────┘
-         │
-  Merged Markdown Response
-         │
-         ▼
-     Streamlit UI
-```
+AgentJobToolsSkill Gap AgentRanks missing/weak skills for a target roleNone (pure LLM reasoning)Project Mentor AgentDesigns a 5-project, difficulty-ordered learning ladder that closes the identified gapsNone (pure LLM reasoning)GitHub Portfolio AgentAudits a student's real GitHub profile and suggests a next projectGitHub MCP Server
 
-### Agent Roles
+The Coordinator decides which specialists to invoke based on the request, and synthesizes their outputs into one encouraging, actionable response.
 
-| Agent | Type | Tools | Output Key |
-|-------|------|-------|------------|
-| `coordinator_agent` | LLM (orchestrator) | sub-agent delegation | — |
-| `skill_gap_agent` | LLM (specialist) | none | `skill_gap_output` |
-| `project_mentor_agent` | LLM (specialist) | none | `project_mentor_output` |
-| `github_portfolio_agent` | LLM (specialist) | GitHub MCP Server | `github_portfolio_output` |
+🏗️ Architecture
 
----
+                        User (Streamlit UI)
+                               │
+                        FastAPI Backend
+                               │
+                      Coordinator Agent (ADK)
+                               │
+                  invokes specialists as AgentTools,
+                    waits for each result, merges
+                               │
+        ┌──────────────────────┼──────────────────────┐
+        │                      │                      │
+  Skill Gap Agent      Project Mentor Agent    GitHub Portfolio Agent
+     (LLM only)              (LLM only)           (GitHub MCP Server)
+        │                      │                      │
+        └──────────────────────┴──────────────────────┘
+                               │
+                     Synthesized Markdown Response
+                               │
+                            User
 
-## 📁 Project Structure
+Why this architecture:
 
-```
-mentorforge-ai/
-├── agents/
-│   ├── __init__.py              # Package; exports coordinator_agent
-│   ├── coordinator.py           # Root orchestrator agent
-│   ├── skill_gap.py             # Skill gap specialist
-│   ├── project_mentor.py        # Project ladder specialist
-│   └── github_portfolio.py      # GitHub portfolio + MCP integration
-├── app/
-│   ├── main.py                  # FastAPI backend
-│   └── streamlit_app.py         # Streamlit frontend
-├── mcp/
-│   └── __init__.py              # MCP config placeholder
-├── .env.example                 # Environment variable template (no secrets)
-├── .gitignore                   # Excludes .env and keys
-├── requirements.txt             # Python dependencies
-└── README.md                    # This file
-```
 
----
+Separation of concerns. Skill analysis, project design, and portfolio auditing require different reasoning styles. Scoping each to its own agent keeps prompts focused and outputs higher-quality than one mega-prompt trying to do all three.
+Tool-based orchestration, not delegation. The Coordinator invokes each specialist as an AgentTool rather than transferring control away permanently. This means the Coordinator stays in charge, waits for every specialist it calls to return a result, and then genuinely synthesizes those results into one merged response — instead of handing off and losing the ability to combine outputs.
+Selective tool use. Only the GitHub Portfolio Agent needs a tool — it's the only task requiring live external data. Skill Gap and Project Mentor are intentionally tool-free: their knowledge is static/reasoning-based, so adding tools would only add latency and cost for no quality gain.
+MCP for GitHub, not a custom API wrapper. Using the GitHub MCP server means the tool-calling contract (auth, rate limits, endpoint shapes) is maintained upstream rather than hand-rolled, and demonstrates real MCP integration rather than a REST call dressed up as one.
 
-## ✅ Kaggle Rubric Checklist
 
-| Requirement | How it's met |
-|-------------|-------------|
-| ADK multi-agent system | Coordinator + 3 specialists with ADK `sub_agents` delegation |
-| MCP Server | GitHub MCP server via `McpToolset` + `StdioConnectionParams` in `github_portfolio.py` |
-| Antigravity | Built entirely inside Antigravity IDE (shown in video) |
-| Security | `.env` only, `.gitignore` excludes secrets, `GITHUB_PAT` injected conditionally, no hardcoded keys |
+🛠️ Tech Stack
 
----
 
-## 🚀 Quick Start
+Google ADK — agent definitions and orchestration
+Gemini 2.5 Flash — underlying model for all agents
+FastAPI — backend API layer
+Streamlit — student-facing chat UI
+GitHub MCP Server — live GitHub data for the Portfolio Agent
+Antigravity — used as the primary development IDE for this project
 
-### Prerequisites
 
-- Python 3.11+
-- Node.js 18+ (for `npx` — needed by the GitHub MCP server)
-- A Google AI Studio API key ([get one free](https://aistudio.google.com/app/apikey))
+🔒 Security
 
-### 1. Clone and install
 
-```bash
-git clone https://github.com/your-username/mentorforge-ai
-cd mentorforge-ai
-pip install -r requirements.txt
-```
+All secrets (GOOGLE_API_KEY, GITHUB_PERSONAL_ACCESS_TOKEN) are loaded from a .env file, which is excluded from version control via .gitignore.
+Only .env.example (with placeholder values) is committed, documenting required variables without exposing real credentials.
+No secrets are hardcoded in agent or backend source files.
 
-### 2. Configure environment
 
-```bash
-cp .env.example .env
-# Open .env and add your GOOGLE_API_KEY
-# Optionally add GITHUB_PERSONAL_ACCESS_TOKEN for higher GitHub rate limits
-```
+🚀 Setup
 
-### 3. Start the backend
 
-```bash
-# From the project root
-uvicorn app.main:app --reload --port 8000
-```
+Clone the repo
 
-### 4. Start the frontend (new terminal)
 
-```bash
-streamlit run app/streamlit_app.py --server.port 8501
-```
+bash   git clone https://github.com/kanavjedi0726/mentorforge-ai.git
+   cd mentorforge-ai
 
-### 5. Open in browser
 
-Navigate to **http://localhost:8501**, fill in your profile, and click **Analyse My Profile**.
+Install dependencies
 
----
 
-## 🔒 Security Design
+bash   pip install -r requirements.txt
 
-- **No hardcoded secrets** — all keys come from `.env` via `python-dotenv`
-- **`.env` excluded from git** — `.gitignore` lists `.env` explicitly
-- **GitHub PAT is optional** — the MCP server works (read-only, lower rate limit) without it
-- **Stateless backend** — `InMemorySessionService` discards all data on restart; nothing is persisted
-- **CORS restricted** — only `localhost:8501` can call the backend API
 
----
+Configure environment variables
 
-## 🧩 Key Design Decisions
 
-### Why `sub_agents` over `AgentTool`?
+bash   cp .env.example .env
 
-`sub_agents` transfers full control to the specialist and lets it write its `output_key` to shared session state, which the next specialist can then read via `{placeholder}` in its instruction.  This gives us a natural sequential pipeline (skill gap → project ladder reads gap output) without explicit wiring code.
+Then fill in .env with your own:
 
-### Why GitHub MCP over direct `requests` calls?
 
-MCP gives the agent a structured, tool-calling interface to GitHub's REST API without managing auth headers or pagination in Python.  It also satisfies the Kaggle rubric's "MCP Server" requirement cleanly with a single `McpToolset` declaration.
+GOOGLE_API_KEY — from Google AI Studio
+GITHUB_PERSONAL_ACCESS_TOKEN — a GitHub personal access token with repo read access
+GOOGLE_GENAI_USE_VERTEXAI=False
+BACKEND_HOST=localhost
+BACKEND_PORT=8000
 
-### Why pure-LLM for Skill Gap and Project Mentor?
 
-These tasks require reasoning over general tech-industry knowledge, which Gemini 2.5 Flash contains natively.  Adding tool calls (e.g., web search) would add latency and complexity with minimal quality gain for well-known roles like "ML Engineer" or "Full Stack Developer".
 
----
+Start the backend
 
-## 📽️ Video Walkthrough
 
-*Link to be added post-recording.*
+bash   uvicorn app.main:app --reload
 
----
 
-## 📝 Kaggle Writeup
+Start the frontend (in a separate terminal)
 
-*Link to the Kaggle notebook writeup to be added at submission.*
+
+bash   streamlit run app/streamlit_app.py
+
+
+Open the Streamlit URL shown in your terminal (typically http://localhost:8501) and start chatting with MentorForge AI.
+
+
+📋 Example Request
+
+json{
+  "student_skills": "python",
+  "target_role": "AI Engineer",
+  "github_username": "your-github-username",
+  "analysis_request": "all"
+}
+
+analysis_request accepts any of: skill_gap, project_mentor, github_portfolio, or all.
