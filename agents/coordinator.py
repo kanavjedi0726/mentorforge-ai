@@ -3,16 +3,8 @@ agents/coordinator.py — Coordinator Agent (Root / Orchestrator)
 ================================================================
 Purpose:
     The Coordinator is the single entry-point for all student requests.
-    It decides which specialist agents to invoke (routing), waits for their
-    outputs via ADK's LLM-delegation mechanism, then synthesises a unified
-    response for the user.
-
-Design decision — LLM-delegation over hard-coded routing:
-    We use ADK's native sub-agent delegation (sub_agents=[...]) so that the
-    Coordinator's LLM reasoning determines which specialists to call, in
-    what order, and when to call all three simultaneously.  This is more
-    flexible than a hand-wired if/elif router and demonstrates genuine
-    multi-agent orchestration for the Kaggle rubric.
+    It decides which specialist agents to invoke (routing via tools), waits for
+    their outputs, then synthesises a unified response for the user.
 
 Architecture:
     User Input (via FastAPI)
@@ -23,7 +15,7 @@ Architecture:
     │     │              │
   Skill  Project      GitHub
   Gap    Mentor       Portfolio
-  Agent  Agent        Agent
+  Tool   Tool         Tool
     │     │              │
     └─────┴──────────────┘
           │
@@ -36,15 +28,13 @@ Input contract (from FastAPI, set as session state before run):
     state["analysis_request"] : str  — which analyses to run
                                        (comma-separated: "skill_gap",
                                         "project_mentor", "github_portfolio")
-
-Output:
-    The Coordinator streams its merged response directly to the caller.
 """
 
 from agents.skill_gap import skill_gap_agent
 from agents.project_mentor import project_mentor_agent
 from agents.github_portfolio import github_portfolio_agent
 from google.adk.agents import Agent
+from google.adk.tools import AgentTool
 
 # ------------------------------------------------------------------ #
 # Coordinator Agent — root agent registered with the ADK Runner        #
@@ -52,8 +42,7 @@ from google.adk.agents import Agent
 coordinator_agent = Agent(
     name="coordinator_agent",
 
-    # Gemini 2.5 Flash chosen for speed and cost; the grading rubric
-    # does not require a larger model and Flash handles routing well.
+    # Gemini 2.5 Flash chosen for speed and cost.
     model="gemini-2.5-flash",
 
     description="MentorForge AI — orchestrates career mentoring specialists.",
@@ -61,10 +50,10 @@ coordinator_agent = Agent(
     instruction="""
 You are MentorForge AI, an intelligent career mentor for aspiring tech professionals.
 
-You have three specialist agents available as sub-agents:
-1. **skill_gap_agent** — identifies missing skills for a target role
-2. **project_mentor_agent** — recommends a hands-on project learning ladder
-3. **github_portfolio_agent** — audits a GitHub profile for portfolio quality
+You have three specialist tools available to assist you:
+1. **skill_gap_tool** — identifies missing skills for a target role
+2. **project_mentor_tool** — recommends a hands-on project learning ladder
+3. **github_portfolio_tool** — audits a GitHub profile for portfolio quality
 
 User profile (from session state):
 - Known skills: {student_skills}
@@ -73,16 +62,15 @@ User profile (from session state):
 - Requested analyses: {analysis_request}
 
 Your job:
-1. Look at `analysis_request` to determine which agents to invoke.
-   - "skill_gap"         → delegate to skill_gap_agent
-   - "project_mentor"    → delegate to project_mentor_agent (use skill gap
-                           output if already computed)
-   - "github_portfolio"  → delegate to github_portfolio_agent
-   - "all"               → invoke all three agents, in the order above
-2. Delegate to the selected agents.
-3. Once all selected agents have responded, synthesise their outputs into a
-   single, well-formatted Markdown response.  Use clear section headers for
-   each specialist's contribution.
+1. Look at `analysis_request` to determine which tools to invoke.
+   - "skill_gap"         → call skill_gap_tool
+   - "project_mentor"    → call project_mentor_tool
+   - "github_portfolio"  → call github_portfolio_tool
+   - "all"               → invoke all three tools as needed
+2. Call the required tools and wait for their results.
+3. Once all tools have responded, synthesise their outputs into a single,
+   well-formatted Markdown response. Use clear section headers for each
+   specialist's contribution.
 4. Begin your final response with a friendly one-paragraph summary of what
    you did and the student's key takeaway.
 
@@ -93,12 +81,9 @@ If `github_username` is empty and github_portfolio is requested, ask for it.
 Keep the tone encouraging, concise, and actionable.
 """,
 
-    # Register all three specialists — the LLM decides when to call each.
-    # This is ADK's sub-agent delegation pattern (not AgentTool), so the
-    # Coordinator transfers control and the specialist writes to state.
-    sub_agents=[
-        skill_gap_agent,
-        project_mentor_agent,
-        github_portfolio_agent,
+    tools=[
+        AgentTool(skill_gap_agent),
+        AgentTool(project_mentor_agent),
+        AgentTool(github_portfolio_agent),
     ],
 )
